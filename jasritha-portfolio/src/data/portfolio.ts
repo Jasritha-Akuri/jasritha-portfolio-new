@@ -14,7 +14,7 @@ export const profile = {
   timezone: 'Asia/Kolkata',
   links: {
     linkedin: 'https://www.linkedin.com/in/jasritha-akuri-dg1519/',
-    github: 'https://github.com/Jiya1415',
+    github: 'https://github.com/Jasritha-Akuri',
     leetcode: 'https://leetcode.com/u/jash_1519/',
   },
   githubHandle: '@Jiya1415',
