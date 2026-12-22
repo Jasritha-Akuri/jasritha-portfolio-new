@@ -1,0 +1,36 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: jasritha-portfolio
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      - name: Fix image and resume paths
+        run: |
+          find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) -exec sed -i -E "s#([\"'\`(])/assets/#\1/${{ github.event.repository.name }}/assets/#g" {} +
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: jasritha-portfolio/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
