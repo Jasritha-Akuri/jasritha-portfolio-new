@@ -28,7 +28,7 @@ export const profile = {
 export const stats = [
   { value: 8.9, decimals: 1, suffix: '', label: 'CGPA, B.Tech CSE' },
   { value: 2, decimals: 0, suffix: '', label: 'Internships' },
-  { value: 4, decimals: 0, suffix: '', label: 'Projects, all with live demos' },
+  { value: 5, decimals: 0, suffix: '', label: 'Projects, all with live demos' },
   { value: 40, decimals: 0, suffix: '/40', label: 'Refund Agent test scenarios passed' },
 ];
 
@@ -100,7 +100,7 @@ export type Project = {
   /** Real photo shown instead of the generated illustration on the card and case study. */
   cover?: string;
   gallery?: Shot[];
-  motif: 'sahaj' | 'branch' | 'vision' | 'agent' | 'review' | 'craft';
+  motif: 'sahaj' | 'branch' | 'vision' | 'agent' | 'review' | 'craft' | 'santa';
 };
 
 export const projects: Project[] = [
@@ -208,6 +208,29 @@ export const projects: Project[] = [
     github: 'https://github.com/Jasritha-Akuri/refund-agent',
     note: 'Streamlit apps sleep when idle, so the first open can take about 30 seconds.',
     motif: 'agent',
+  },
+  {
+    id: 'santa',
+    index: '05',
+    title: 'S.A.N.T.A AI Assistant',
+    kind: 'AI assistant · Desktop and web',
+    summary:
+      'A Windows desktop assistant and public web chatbot powered by S.A.N.T.A Core, a retrieval AI that answers from its own knowledge base with no outside AI service or API key.',
+    stack: ['TypeScript', 'Bun', 'JavaScript', 'PowerShell', 'Docker', 'Render'],
+    highlights: [
+      'Built S.A.N.T.A Core, a TF-IDF retrieval engine over about 36,000 facts, drawn from my own corpus and an open general-knowledge dataset (MIT licence).',
+      'Added desktop control in the local app: opening apps and sites, typing, key presses, clicks and screenshots, with voice input and spoken replies.',
+      'Deployed a chat-only public version with Docker on Render, with desktop routes blocked and requests rate limited.',
+    ],
+    features: ['No API key needed', 'Desktop control', 'Voice input and replies', 'Public web chat'],
+    metrics: [
+      { value: '36,000+', label: 'Facts in the knowledge base' },
+      { value: '30/min', label: 'Question limit per visitor on the web version' },
+    ],
+    live: 'https://s-a-n-t-a.onrender.com/',
+    liveLabel: 'Open live demo',
+    note: 'The web version is chat only, and free hosting can sleep when idle, so the first answer may be slow.',
+    motif: 'santa',
   },
 ];
 
