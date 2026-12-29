@@ -25,6 +25,7 @@ export default function ProjectVisual({ motif, cover = false }: { motif: Project
       {motif === 'agent' && <Agent />}
       {motif === 'review' && <Review />}
       {motif === 'craft' && <Craft />}
+      {motif === 'santa' && <Santa />}
       <style>{`
         @keyframes pv-scan { 0% { transform: translateY(0) } 100% { transform: translateY(300px) } }
         @keyframes pv-blink { 0%,100% { opacity: .15 } 50% { opacity: 1 } }
@@ -230,6 +231,27 @@ function Craft() {
       <rect x="580" y="308" width="80" height="7" rx="3.5" fill="var(--line)" />
       <Label x={56} y={80}>RURAL ARTISANS · HANDICRAFTS</Label>
       <Label x={56} y={508}>SHOP · LEARN TRADITIONAL SKILLS</Label>
+    </g>
+  );
+}
+
+/** Assistant: a question matched against the knowledge base, then answered. */
+function Santa() {
+  return (
+    <g>
+      <Dashed d="M 224 280 C 260 280, 280 280, 318 280" />
+      <Dashed d="M 482 280 C 520 280, 540 280, 576 280" delay={0.4} />
+      <Pill x={142} y={280} label="QUESTION" />
+      <Pill x={400} y={280} label="S.A.N.T.A" solid />
+      <Pill x={658} y={280} label="ANSWER" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={310 + i * 40} y="390" width="20" height="56" rx="4" fill="var(--fg)" style={{ animation: `pv-blink 3s ${i * 0.3}s ease-in-out infinite` }} />
+      ))}
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <rect key={i} x={355 + i * 14} y={180 - [14, 30, 48, 62, 44, 28, 16][i] / 2} width="6" height={[14, 30, 48, 62, 44, 28, 16][i]} rx="3" fill="var(--fg)" style={{ animation: `pv-blink 1.8s ${i * 0.15}s ease-in-out infinite` }} />
+      ))}
+      <Label x={56} y={80}>VOICE · CHAT · DESKTOP CONTROL</Label>
+      <Label x={56} y={508}>OWN KNOWLEDGE BASE · NO API KEY</Label>
     </g>
   );
 }
